@@ -14,7 +14,7 @@ button{font:inherit;cursor:pointer;background:none;padding:0;border:0}
 .skip{position:fixed;top:-12rem;left:5vw;z-index:15;background:var(--paper);padding:1rem}
 .skip:focus{top:1rem}
 .small,.lang,.connections,.detail-body .under{font:400 .8125rem/1.5 DM,Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
-.mast{position:absolute;z-index:5;top:0;left:0;width:100%;height:var(--nav);padding:0 var(--edge);display:grid;grid-template-columns:1fr max-content 1fr;align-items:center;color:#fff}
+.mast{position:absolute;z-index:5;top:0;left:0;width:100%;height:var(--nav);padding:0 var(--edge);display:grid;grid-template-columns:1fr max-content 1fr;align-items:center;color:#192a23}
 .monogram{display:flex;align-items:center;width:clamp(3.2rem,4.05vw,4.375rem);aspect-ratio:1}
 .ac{width:100%}
 .nav,.lang,.right{display:flex;align-items:center}
@@ -312,8 +312,8 @@ dialog::backdrop{background:#141416a8}
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #1a1a1a;
-  color: #faf8f3;
+  background: #dde5d7;
+  color: #192a23;
 }
 .cover-photo, .hero::after {
   position: absolute;
@@ -328,8 +328,8 @@ dialog::backdrop{background:#141416a8}
 }
 .hero::after {
   content: "";
-  background: linear-gradient(180deg, #08080878, transparent 24%),
-    linear-gradient(90deg, #0a0a0a52, #0a0a0a14 49%, transparent 70%);
+  background: linear-gradient(180deg, #f3f3dda8, transparent 23%),
+    linear-gradient(90deg, #f3f3dd38, transparent 62%);
 }
 .cover-type {
   position: absolute;
@@ -348,6 +348,10 @@ dialog::backdrop{background:#141416a8}
   letter-spacing: .24em;
 }
 .hero .discover {height: clamp(4rem, 8vh, 6rem);}
+.hero .discover span {background: #292b244d;}
+.hero .discover span::before {background: currentColor;}
+.mast:not(.compact) .lang a {opacity: 1;}
+.mast:not(.compact) .lang a[aria-current] {text-decoration: underline; text-underline-offset: .35em;}
 .teaching-intro {
   display: grid;
   grid-template-columns: 46fr 43fr;
@@ -381,10 +385,10 @@ dialog::backdrop{background:#141416a8}
 .teaching-section .teaching h3 {font-size: clamp(2.75rem,4.6vw,5rem);}
 @media (max-aspect-ratio: 1/1) {
   .hero { min-height: 35rem; }
-  .cover-photo { bottom: 15%; }
-  .cover-photo img { object-position: 83% 35%; }
+  .cover-photo { bottom: 25%; }
+  .cover-photo img { object-position: 86% 40%; }
   .hero::after {
-    background: linear-gradient(180deg, #1119 0%, transparent 19%, transparent 36%, #1a1a1a70 58%, #1a1a1a 85%);
+    background: linear-gradient(180deg, #f3f3dda3, transparent 17%, transparent 49%, #dde5d775 66%, #dde5d7 75%);
   }
   .cover-type { top: auto; bottom: 12%; left: 7%; right: 6%; transform: none; }
   .cover-type h1 { font-size: clamp(2.6rem,9.65vw,6rem); }
