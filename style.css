@@ -308,37 +308,41 @@ dialog::backdrop{background:#141416a8}
 .hero {
   height: 100vh;
   height: 100svh;
-  min-height: 32rem;
+  min-height: max(32rem, 39vw);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #dde5d7;
-  color: #192a23;
+  background: #253614;
+  color: #fffdf5;
 }
-.cover-photo, .hero::after {
+.cover-photo, .cover-photo::after {
   position: absolute;
   inset: 0;
+}
+.cover-photo {
   z-index: -1;
+  height: min(100%, 64vw);
 }
 .cover-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 79% 50%;
+  object-position: 87.5% 35%;
 }
-.hero::after {
+.cover-photo::after {
   content: "";
-  background: linear-gradient(180deg, #f3f3dda8, transparent 23%),
-    linear-gradient(90deg, #f3f3dd38, transparent 62%);
+  background: linear-gradient(180deg, transparent 79%, var(--field-fade, transparent)),
+    linear-gradient(180deg, #fff9f0ab, transparent 29%),
+    linear-gradient(90deg, #061b1066, #061b1054 32%, transparent 63%);
 }
 .cover-type {
   position: absolute;
-  left: 7.3%;
-  top: 53%;
+  left: 5.7%;
+  top: 54%;
   transform: translateY(-50%);
 }
 .cover-type h1 {
-  font-size: clamp(3.05rem, 6.1vw, 8.75rem);
+  font-size: min(5.28vw, 8.75rem);
   line-height: .99;
   letter-spacing: -.034em;
 }
@@ -348,7 +352,7 @@ dialog::backdrop{background:#141416a8}
   letter-spacing: .24em;
 }
 .hero .discover {height: clamp(4rem, 8vh, 6rem);}
-.hero .discover span {background: #292b244d;}
+.hero .discover span {background: #fffdf575;}
 .hero .discover span::before {background: currentColor;}
 .mast:not(.compact) .lang a {opacity: 1;}
 .mast:not(.compact) .lang a[aria-current] {text-decoration: underline; text-underline-offset: .35em;}
@@ -383,15 +387,19 @@ dialog::backdrop{background:#141416a8}
   padding-bottom: clamp(4rem,6.1vw,7rem);
 }
 .teaching-section .teaching h3 {font-size: clamp(2.75rem,4.6vw,5rem);}
-@media (max-aspect-ratio: 1/1) {
+/* Keep the runner’s outstretched arm clear of the heading on taller screens. */
+@media (max-aspect-ratio: 25/16) {
+  .cover-photo { --field-fade: #253614; }
+}
+@media (max-aspect-ratio: 6/5) {
   .hero { min-height: 35rem; }
-  .cover-photo { bottom: 25%; }
-  .cover-photo img { object-position: 86% 40%; }
-  .hero::after {
-    background: linear-gradient(180deg, #f3f3dda3, transparent 17%, transparent 49%, #dde5d775 66%, #dde5d7 75%);
+  .cover-photo { height: min(64%, 127vw); }
+  .cover-photo img { object-position: 94.5% 50%; }
+  .cover-photo::after {
+    background: linear-gradient(180deg, #f8f2ec36, transparent 24%, transparent 76%, #253614);
   }
-  .cover-type { top: auto; bottom: 12%; left: 7%; right: 6%; transform: none; }
-  .cover-type h1 { font-size: clamp(2.6rem,9.65vw,6rem); }
+  .cover-type { top: auto; bottom: 12%; left: 6.15%; right: 6%; transform: none; }
+  .cover-type h1 { font-size: min(10.35vw, 8.6vh, 6rem); }
   .cover-type p { margin-top: 1.45rem; }
   .hero .discover { left: auto; right: 6%; transform: none; width: 2rem; height: 3.5rem; }
 }
@@ -404,9 +412,8 @@ dialog::backdrop{background:#141416a8}
   .lectern img { aspect-ratio: 1.2; object-position: 50% 52%; }
   .teaching-section .teaching h3 { font-size: clamp(2.75rem,9.6vw,4.1rem); }
 }
-@media (max-height: 520px) and (orientation: landscape) {
-  .hero { min-height: 23rem; }
-  .cover-type h1 { font-size: clamp(2.45rem,5.9vw,4.5rem); }
+@media (max-height: 520px) and (min-aspect-ratio: 121/100) {
+  .hero { min-height: max(23rem, 39vw); }
   .cover-type p { margin-top: 1.1rem; }
 }
 
